@@ -1,0 +1,193 @@
+/* Geometric Mosaic */
+.stats {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #1a252f 100%);
+  padding: clamp(3rem, 8vw, 6rem) 0;
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.stats::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: conic-gradient(
+      from 0deg at 50% 50%,
+      #3498db 0deg,
+      #e74c3c 90deg,
+      #f39c12 180deg,
+      #9b59b6 270deg
+    ),
+    conic-gradient(
+      from 0deg at 50% 50%,
+      #3498db 0deg,
+      #e74c3c 90deg,
+      #f39c12 180deg,
+      #9b59b6 270deg
+    );
+  background-size: 200% 200%, 100px 100px;
+  animation: mosaicRotate 10s linear infinite;
+  opacity: 0.1;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes mosaicRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 3rem 2rem;
+  border-radius: 0;
+  clip-path: polygon(
+    0 0,
+    85% 0,
+    100% 25%,
+    100% 75%,
+    85% 100%,
+    0 100%,
+    15% 75%,
+    15% 25%
+  );
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.6s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.stat-card::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  clip-path: polygon(
+    0 0,
+    85% 0,
+    100% 25%,
+    100% 75%,
+    85% 100%,
+    0 100%,
+    15% 75%,
+    15% 25%
+  );
+  background: conic-gradient(
+    from 45deg,
+    #3498db,
+    #e74c3c,
+    #f39c12,
+    #9b59b6,
+    #3498db
+  );
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  filter: blur(2px);
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-card:hover {
+  transform: translateY(-15px) rotate(5deg);
+  clip-path: polygon(
+    0 0,
+    90% 0,
+    100% 20%,
+    100% 80%,
+    90% 100%,
+    0 100%,
+    10% 80%,
+    10% 20%
+  );
+  box-shadow: 0 25px 60px rgba(52, 152, 219, 0.3);
+}
+
+.stat-number {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 700;
+  color: #ecf0f1;
+  margin-bottom: 1rem;
+  line-height: 0.9;
+  letter-spacing: -1px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.stat-label {
+  font-size: clamp(1rem, 2.5vw, 1.375rem);
+  color: rgba(236, 240, 241, 0.8);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media screen and (min-width: 320px) and (max-width: 359px) {
+  .stats-grid {
+    gap: 1.5rem;
+  }
+  .stat-card {
+    padding: 2rem 1.5rem;
+  }
+  .stat-number {
+    font-size: clamp(2.5rem, 7vw, 3.5rem);
+  }
+}
+
+@media screen and (min-width: 360px) and (max-width: 479px) {
+  .stats-grid {
+    grid-template-columns: repeat(1, 400px);
+
+    gap: 1.5rem;
+  }
+  .stat-card {
+    padding: 2rem 1.5rem;
+  }
+  .stat-number {
+    font-size: clamp(2.5rem, 7vw, 3.5rem);
+  }
+}
+
+@media screen and (min-width: 480px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+  }
+  .stat-card {
+    padding: 3.5rem 2rem;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .stat-card:hover {
+    transform: translateY(0) rotate(0);
+  }
+  .stat-card:hover::before {
+    opacity: 0;
+  }
+}

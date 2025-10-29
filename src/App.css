@@ -1,0 +1,588 @@
+:root {
+  --primary-color: #1a237e;
+  --secondary-color: #0d47a1;
+  --accent-color: #ff6f00;
+  --text-dark: #212121;
+  --text-light: #757575;
+  --text-white: #ffffff;
+  --bg-light: #f5f5f5;
+  --bg-white: #ffffff;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  --border-radius: 12px;
+  --max-width: 1400px;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+}
+
+/* ===================================
+   RESET & BASE STYLES
+   Extra Small Mobile First (320px+)
+   =================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 14px; /* Base for 320px */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%; /* Prevent font scaling in landscape - iOS Safari */
+  -moz-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-primary);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-width: 320px; /* Minimum supported width */
+  position: relative;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ===================================
+   CONTAINER & LAYOUT
+   =================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+  /* padding: 0 clamp(1rem, 5vw, 2rem); */
+}
+
+.section {
+  padding: 2.5rem 0;
+  /* padding: clamp(3rem, 8vw, 6rem) 0; */
+
+  position: relative;
+}
+
+/* ===================================
+   TYPOGRAPHY
+   =================================== */
+
+.section-title {
+  font-size: clamp(1.75rem, 6vw, 3rem);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.75rem;
+  text-align: center;
+  line-height: 1.2;
+  word-wrap: break-word;
+  -webkit-hyphens: auto;
+  -moz-hyphens: auto;
+  -ms-hyphens: auto;
+  hyphens: auto;
+}
+
+.section-subtitle {
+  font-size: clamp(0.938rem, 2.5vw, 1.25rem);
+  color: var(--text-light);
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}
+
+/* ===================================
+   BUTTONS - Cross Browser
+   =================================== */
+
+.btn {
+  display: inline-block;
+  padding: 0.875rem 1.5rem; /* Touch-friendly for 320px */
+  font-size: clamp(0.875rem, 2vw, 1rem);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  text-align: center;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent; /* Remove tap highlight on mobile */
+  touch-action: manipulation; /* Remove delay on mobile */
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: var(--text-white);
+}
+
+.btn-primary:hover {
+  background: var(--secondary-color);
+  -webkit-transform: translateY(-2px);
+  -moz-transform: translateY(-2px);
+  -ms-transform: translateY(-2px);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-white);
+  border: 2px solid var(--text-white);
+}
+
+.btn-secondary:hover {
+  background: var(--text-white);
+  color: var(--primary-color);
+}
+
+.btn-accent {
+  background: var(--accent-color);
+  color: var(--text-white);
+}
+
+.btn-accent:hover {
+  background: #e65100;
+  -webkit-transform: translateY(-2px);
+  -moz-transform: translateY(-2px);
+  -ms-transform: translateY(-2px);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ===================================
+   IMAGES - Cross Browser
+   =================================== */
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  -ms-interpolation-mode: bicubic; /* IE smooth images */
+  image-rendering: -webkit-optimize-contrast; /* Safari */
+  image-rendering: crisp-edges; /* Modern browsers */
+}
+
+/* ===================================
+   GRID SYSTEM - Cross Browser
+   =================================== */
+
+.grid {
+  display: -ms-grid; /* IE 10-11 */
+  display: grid;
+  gap: 1rem;
+  -ms-grid-columns: 1fr; /* IE 10-11 */
+  grid-template-columns: 1fr;
+}
+
+/* ===================================
+   FLEXBOX - Cross Browser
+   =================================== */
+
+.flex {
+  display: -webkit-box; /* Old Safari */
+  display: -webkit-flex; /* Safari */
+  display: -moz-box; /* Old Firefox */
+  display: -ms-flexbox; /* IE 10 */
+  display: flex;
+}
+
+.flex-center {
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -moz-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -moz-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+
+/* ===================================
+   RESPONSIVE BREAKPOINTS
+   Mobile First Approach
+   =================================== */
+
+/* Extra Small Mobile: 320px - 359px (Base styles above) */
+
+/* Small Mobile: 360px+ */
+@media screen and (min-width: 360px) {
+  html {
+    font-size: 15px;
+  }
+
+  .container {
+    padding: 0 1.125rem;
+  }
+
+  .section {
+    padding: 2.75rem 0;
+  }
+
+  .btn {
+    padding: 0.938rem 1.75rem;
+  }
+}
+
+/* Medium Mobile: 375px+ (iPhone X/11/12/13/14) */
+@media screen and (min-width: 375px) {
+  html {
+    font-size: 15.5px;
+  }
+
+  .section-title {
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    margin-bottom: 2.25rem;
+  }
+}
+
+/* Large Mobile: 414px+ (iPhone Plus models) */
+@media screen and (min-width: 414px) {
+  html {
+    font-size: 16px;
+  }
+
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  .section {
+    padding: 3rem 0;
+  }
+}
+
+/* Phablet/Small Tablet: 480px+ */
+@media screen and (min-width: 480px) {
+  html {
+    font-size: 16px;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .btn {
+    padding: 1rem 2rem;
+  }
+}
+
+/* Large Phablet: 600px+ */
+@media screen and (min-width: 600px) {
+  html {
+    font-size: 17px;
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  .section-subtitle {
+    margin-bottom: 2.5rem;
+  }
+}
+
+/* Tablet Portrait: 768px+ (iPad Portrait) */
+@media screen and (min-width: 768px) {
+  html {
+    font-size: 17px;
+  }
+
+  .container {
+    padding: 0 2rem;
+  }
+
+  .section {
+    padding: 5rem 0;
+  }
+
+  .section-subtitle {
+    margin-bottom: 3rem;
+  }
+}
+
+/* Tablet Landscape: 1024px+ (iPad Landscape) */
+@media screen and (min-width: 1024px) {
+  html {
+    font-size: 18px;
+  }
+
+  .container {
+    padding: 0 2.5rem;
+  }
+
+  .section {
+    padding: 6rem 0;
+  }
+}
+
+/* Desktop: 1280px+ */
+@media screen and (min-width: 1280px) {
+  :root {
+    --max-width: 1520px;
+  }
+
+  .container {
+    padding: 0 3rem;
+  }
+}
+
+/* Large Desktop: 1440px+ */
+/* @media screen and (min-width: 1440px) {
+  :root {
+    --max-width: 1600px;
+  }
+} */
+
+/* Extra Large Desktop: 1920px+ */
+@media screen and (min-width: 1920px) {
+  :root {
+    --max-width: 1800px;
+  }
+
+  html {
+    font-size: 19px;
+  }
+}
+
+/* Ultra Wide: 2560px+ */
+@media screen and (min-width: 2560px) {
+  :root {
+    --max-width: 2400px;
+  }
+
+  html {
+    font-size: 20px;
+  }
+}
+
+/* ===================================
+   BROWSER-SPECIFIC FIXES
+   =================================== */
+
+/* Firefox */
+@-moz-document url-prefix() {
+  .btn {
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  img {
+    image-rendering: -moz-crisp-edges;
+  }
+}
+
+/* IE 10-11 */
+@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+  .container {
+    max-width: 1400px;
+  }
+
+  img {
+    width: 100%;
+  }
+
+  .flex {
+    display: -ms-flexbox;
+  }
+}
+
+/* Edge Legacy (pre-Chromium) */
+@supports (-ms-ime-align: auto) {
+  .container {
+    max-width: 1400px;
+  }
+}
+
+/* Safari-specific */
+@media not all and (min-resolution: 0.001dpcm) {
+  @supports (-webkit-appearance: none) {
+    .btn {
+      -webkit-appearance: none;
+    }
+
+    input,
+    select,
+    textarea {
+      -webkit-appearance: none;
+    }
+  }
+}
+
+/* Chrome-specific */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  .btn:focus {
+    outline: -webkit-focus-ring-color auto 1px;
+  }
+}
+
+/* ===================================
+   ACCESSIBILITY & UX
+   =================================== */
+
+/* Focus visible for keyboard navigation */
+.btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Remove focus outline for mouse users */
+.btn:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .btn {
+    min-height: 44px; /* iOS minimum tap target */
+    min-width: 44px;
+    padding: 1rem 2rem;
+  }
+
+  a {
+    min-height: 44px;
+  }
+
+  /* Disable hover effects on touch */
+  .btn:hover {
+    -webkit-transform: none;
+    -moz-transform: none;
+    -ms-transform: none;
+    transform: none;
+  }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  :root {
+    --primary-color: #000080;
+    --secondary-color: #000060;
+    --text-light: #3a3a3a;
+  }
+
+  .btn {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-dark: #ffffff;
+    --text-light: #b0b0b0;
+    --bg-white: #1a1a1a;
+    --bg-light: #2a2a2a;
+  }
+}
+
+/* Print styles */
+@media print {
+  .navbar,
+  .footer,
+  .btn,
+  .hero-scroll {
+    display: none !important;
+  }
+
+  .section {
+    page-break-inside: avoid;
+  }
+
+  body {
+    font-size: 12pt;
+  }
+}
+
+/* ===================================
+   LANDSCAPE ORIENTATION
+   =================================== */
+
+@media screen and (max-width: 767px) and (orientation: landscape) {
+  .section {
+    padding: 2rem 0px;
+  }
+
+  html {
+    font-size: 14px;
+  }
+}
+
+/*
+
+
+
+
+///////////////////////////////////////////
+
+
+
+
+*/
